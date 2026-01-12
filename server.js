@@ -4,6 +4,7 @@
 const express = require('express');
 const cors = require('cors');
 const fetch = require('node-fetch');
+const path = require('path');
 require('dotenv').config();
 
 const app = express();
@@ -12,6 +13,14 @@ const PORT = process.env.PORT || 3001;
 // 미들웨어
 app.use(cors());
 app.use(express.json());
+
+// Serve static files (HTML, CSS, JS) from the root directory
+app.use(express.static(path.join(__dirname)));
+
+// Serve index.html for root path
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 // OpenAI API 엔드포인트
 app.post('/api/openai/chat', async (req, res) => {
