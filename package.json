@@ -1,0 +1,25 @@
+{
+  "name": "chatexaone",
+  "version": "1.0.0",
+  "description": "ChatEXAONE - AI Chat Interface with LLM Integration",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "node server.js",
+    "server:dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "lucide": "^0.294.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0",
+    "nodemon": "^3.0.2"
+  }
+}
+
