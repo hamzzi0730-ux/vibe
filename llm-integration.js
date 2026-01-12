@@ -107,29 +107,30 @@ class LLMIntegration {
         }
     }
 
-    // OpenAI API 연동
+    // OpenAI API 연동 (via Backend Proxy)
     async getOpenAIResponse(userMessage, loadingId) {
-        if (!this.config.apiKey) {
-            this.removeLoading(loadingId);
-            this.addMessage('⚠️ OpenAI API 키가 설정되지 않았습니다. llm-integration.js에서 apiKey를 설정하거나 백엔드 프록시를 사용하세요.', 'assistant');
-            return;
-        }
-
         try {
-            const response = await fetch('https://api.openai.com/v1/chat/completions', {
+            // Use backend proxy instead of direct API call
+            const apiUrl = window.location.hostname === 'localhost' 
+                ? 'http://localhost:3001/api/openai/chat'
+                : '/api/openai/chat'; // Use relative URL in production
+            
+            const response = await fetch(apiUrl, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${this.config.apiKey}`
+                    'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    model: this.config.model,
                     messages: this.conversationHistory,
                     temperature: this.config.temperature,
                     max_tokens: this.config.maxTokens,
                     stream: this.config.stream
                 })
             });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
 
             this.removeLoading(loadingId);
 
@@ -145,7 +146,9 @@ class LLMIntegration {
                 });
             }
         } catch (error) {
-            throw error;
+            this.removeLoading(loadingId);
+            this.addMessage(`⚠️ 오류가 발생했습니다: ${error.message}. Render에서 OPENAI_API_KEY 환경 변수를 확인하세요.`, 'assistant');
+            console.error('OpenAI API Error:', error);
         }
     }
 
