@@ -4,8 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ChatEXAONE - AI 채팅 인터페이스</title>
+    <title>EXAONE - LG AI Research</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Mixpanel -->
+    <script type="text/javascript">
+        (function (f, b) { if (!b.__SV) { var e, g, i, h; window.mixpanel = b; b._i = []; b.init = function (e, f, c) { function g(a, d) { var b = d.split("."); 2 == b.length && (a = a[b[0]], d = b[1]); a[d] = function () { a.push([d].concat(Array.prototype.slice.call(arguments, 0))) } } var a = b; for (void 0 !== c ? a = b[c] = [] : c = "mixpanel", a.people = a.people || [], a.toString = function (a) { var d = "mixpanel"; "mixpanel" !== c && (d += "." + c); a || (d += " (stub)"); return d }, a.people.toString = function () { return a.toString(1) + ".people (stub)" }, i = "disable time_event track track_pageview track_links track_forms register register_once alias unregister identify name_tag set_config reset people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user".split(" "), h = 0; h < i.length; h++)g(a, i[h]); b._i.push([e, f, c]) }; b.__SV = 1.2; e = f.createElement("script"); e.type = "text/javascript"; e.async = !0; e.src = "undefined" !== typeof MIXPANEL_CUSTOM_LIB_URL ? MIXPANEL_CUSTOM_LIB_URL : "file:" === f.location.protocol && "//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//) ? "https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js" : "//cdn.mxpnl.com/libs/mixpanel-2-latest.min.js"; g = f.getElementsByTagName("script")[0]; g.parentNode.insertBefore(e, g) } })(document, window.mixpanel || []);
+
+        mixpanel.init("2ac36dd99d88d40ba36a74b0bdeef7d3", {
+            debug: true,
+            track_pageview: true,
+            persistence: 'localStorage',
+            ignore_dnt: true
+        });
+
+        // Track basic page view manually as backup/confirmation
+        mixpanel.track("Page Loaded", {
+            "source": "EXAONE Demo"
+        });
+    </script>
 </head>
 
 <body>
@@ -98,7 +114,7 @@
             <div class="chat-container">
                 <!-- 채팅 메시지 영역 -->
                 <div class="chat-messages" id="chatMessages"></div>
-                
+
                 <div id="homeView">
                     <div class="welcome-section" id="welcomeSection">
                         <div class="greeting-icon-container">
@@ -116,15 +132,12 @@
                     <!-- Input Section in home view (between greeting and features) -->
                     <div class="input-section-home">
                         <div class="input-container">
-                            <input 
-                                type="text" 
-                                placeholder="무엇이든 물어보세요..."
-                                class="chat-input"
-                            />
+                            <input type="text" placeholder="무엇이든 물어보세요..." class="chat-input" />
                             <div class="input-bottom-row">
                                 <div class="action-chips">
                                     <button class="action-chip">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
                                             <circle cx="12" cy="12" r="10"></circle>
                                             <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                                             <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -132,20 +145,27 @@
                                         추론강화
                                     </button>
                                     <button class="action-chip">
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path
+                                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                            </path>
                                         </svg>
                                         심층 리서치
                                     </button>
                                 </div>
                                 <div class="input-buttons">
                                     <button class="icon-btn-input" id="attachBtn">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
+                                            <path
+                                                d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+                                            </path>
                                         </svg>
                                     </button>
                                     <button class="icon-btn-input" id="sendBtn">
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="2">
                                             <path d="m5 12 7-7 7 7"></path>
                                             <path d="M12 19V5"></path>
                                         </svg>
@@ -153,7 +173,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="terms-link">
                             <a href="#">ChatEXAONE</a>
                             <a href="#">Terms & Policies</a>
@@ -161,50 +181,49 @@
                     </div>
 
                     <div class="features-section">
-                        <div class="feature-card">
-                            <div class="feature-icon-box">
-                                <span class="icon">⚛️</span>
-                            </div>
-                            <div class="feature-name">심층 리서치</div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon-box">
-                                <span class="icon">🔍</span>
-                            </div>
-                            <div class="feature-name">자료 검색</div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon-box">
-                                <span class="icon">💻</span>
-                            </div>
-                            <div class="feature-name">코드 작성</div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon-box">
-                                <span class="icon">✏️</span>
-                            </div>
-                            <div class="feature-name">글쓰기 도움</div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon-box">
-                                <span class="icon">🔎</span>
-                            </div>
-                            <div class="feature-name">문서 분석</div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon-box">
-                                <span class="icon">📊</span>
-                            </div>
-                            <div class="feature-name">문서 비교</div>
-                        </div>
-                        <div class="feature-card">
-                            <div class="feature-icon-box">
-                                <span class="icon">📈</span>
-                                <span class="update-label">Update</span>
-                            </div>
-                            <div class="feature-name">데이터 분석</div>
-                        </div>
+                        <!-- Card 1 -->
+                        <a href="https://www.proby.io/interview?t=T5tQcCFJ" class="feature-card main-cta-link"
+                            target="_blank">
+                            <img src="image/1.png" alt="Feature Card" class="card-ref-image">
+                        </a>
+                        <!-- Card 2 -->
+                        <a href="https://www.proby.io/interview?t=T5tQcCFJ" class="feature-card main-cta-link"
+                            target="_blank">
+                            <img src="image/1.png" alt="Feature Card" class="card-ref-image">
+                        </a>
+                        <!-- Card 3 -->
+                        <a href="https://www.proby.io/interview?t=T5tQcCFJ" class="feature-card main-cta-link"
+                            target="_blank">
+                            <img src="image/1.png" alt="Feature Card" class="card-ref-image">
+                        </a>
+                        <!-- Card 4 -->
+                        <a href="https://www.proby.io/interview?t=T5tQcCFJ" class="feature-card main-cta-link"
+                            target="_blank">
+                            <img src="image/1.png" alt="Feature Card" class="card-ref-image">
+                        </a>
+                        <!-- Card 5 -->
+                        <a href="https://www.proby.io/interview?t=T5tQcCFJ" class="feature-card main-cta-link"
+                            target="_blank">
+                            <img src="image/1.png" alt="Feature Card" class="card-ref-image">
+                        </a>
+                        <!-- Card 6 -->
+                        <a href="https://www.proby.io/interview?t=T5tQcCFJ" class="feature-card main-cta-link"
+                            target="_blank">
+                            <img src="image/1.png" alt="Feature Card" class="card-ref-image">
+                        </a>
+                        <!-- Card 7 -->
+                        <a href="https://www.proby.io/interview?t=T5tQcCFJ" class="feature-card main-cta-link"
+                            target="_blank">
+                            <img src="image/1.png" alt="Feature Card" class="card-ref-image">
+                        </a>
                     </div>
+
+                    <script type="text/javascript">
+                        // Track clicks on the main CTA links
+                        mixpanel.track_links(".main-cta-link", "main-cta", {
+                            "referrer": document.referrer
+                        });
+                    </script>
 
                     <div class="winter-illustration">
                         <img src="design/winter_landscape.png" alt="Winter Landscape" class="footer-bg-img">
@@ -215,15 +234,12 @@
                 <!-- Input Section (Outside homeView so it persists in chat mode) -->
                 <div class="input-section" id="inputSection">
                     <div class="input-container">
-                        <input 
-                            type="text" 
-                            placeholder="무엇이든 물어보세요..."
-                            class="chat-input"
-                        />
+                        <input type="text" placeholder="무엇이든 물어보세요..." class="chat-input" />
                         <div class="input-bottom-row">
                             <div class="action-chips">
                                 <button class="action-chip">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
                                         <circle cx="12" cy="12" r="10"></circle>
                                         <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
                                         <line x1="12" y1="17" x2="12.01" y2="17"></line>
@@ -231,20 +247,27 @@
                                     추론강화
                                 </button>
                                 <button class="action-chip">
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                                        </path>
                                     </svg>
                                     심층 리서치
                                 </button>
                             </div>
                             <div class="input-buttons">
                                 <button class="icon-btn-input" id="attachBtn">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48">
+                                        </path>
                                     </svg>
                                 </button>
                                 <button class="icon-btn-input" id="sendBtn">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
                                         <path d="m5 12 7-7 7 7"></path>
                                         <path d="M12 19V5"></path>
                                     </svg>
@@ -252,7 +275,7 @@
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="terms-link">
                         <a href="#">ChatEXAONE</a>
                         <a href="#">Terms & Policies</a>
