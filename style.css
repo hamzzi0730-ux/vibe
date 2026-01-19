@@ -17,21 +17,54 @@ body {
     width: 100vw;
 }
 
-/* ========== 사이드바 (Deep Red Theme) ========== */
+/* ========== 사이드바 (White Theme) ========== */
 .sidebar {
     width: 250px;
-    background: #001f3f;
-    /* Navy */
-    color: white;
+    background: #ffffff;
+    color: #333;
     display: flex;
     flex-direction: column;
     overflow-y: hidden;
-    /* Hide main scroll, handle inner lists */
     flex-shrink: 0;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.sidebar.collapsed {
+    width: 0;
+    padding: 0;
+    opacity: 0;
+    border: none;
+    overflow: hidden;
+}
+
+/* Sidebar Open Button (Visible only when sidebar is closed) */
+.sidebar-open-btn {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    z-index: 100;
+    display: none;
+    color: #666;
+}
+
+.sidebar-open-btn:hover {
+    background: #f9f9f9;
+    color: #000;
+}
+
+.sidebar.collapsed+.main-content .sidebar-open-btn {
+    display: flex;
 }
 
 .sidebar-header {
-    padding: 20px 16px;
+    padding: 16px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -44,9 +77,10 @@ body {
 }
 
 .logo-text {
-    font-size: 18px;
-    font-weight: 500;
-    letter-spacing: -0.5px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    letter-spacing: -0.3px;
 }
 
 .logo-text strong {
@@ -54,166 +88,199 @@ body {
 }
 
 .beta-badge {
-    background: white;
-    color: #001f3f;
-    padding: 1px 6px;
-    border-radius: 10px;
-    font-size: 10px;
-    font-weight: 700;
+    background: #f0f0f0;
+    color: #666;
+    padding: 2px 5px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 600;
     margin-left: 4px;
-    letter-spacing: 0.5px;
+    vertical-align: middle;
 }
 
-.sidebar-icons {
+.header-actions {
     display: flex;
-    gap: 12px;
+    gap: 8px;
 }
 
 .icon-btn {
     background: transparent;
     border: none;
-    color: white;
+    color: #666;
     cursor: pointer;
-    padding: 0;
-    opacity: 0.9;
+    padding: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.2s;
+    transition: color 0.2s;
 }
 
 .icon-btn:hover {
-    opacity: 1;
+    color: #000;
 }
 
-.user-profile {
-    padding: 0 16px 20px;
+/* New Chat Button */
+.new-chat-wrapper {
+    padding: 0 16px 12px;
+}
+
+.new-chat-btn {
+    width: 100%;
     display: flex;
     align-items: center;
-    gap: 10px;
-}
-
-.avatar {
-    width: 24px;
-    height: 24px;
-    border-radius: 4px;
-    overflow: hidden;
-    background: rgba(255, 255, 255, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.user-name {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.tabs {
-    display: flex;
-    padding: 0 16px;
     gap: 8px;
-    margin-bottom: 20px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
-.tab {
+.new-chat-btn:hover {
+    background: #f9f9f9;
+    border-color: #ccc;
+}
+
+/* Tab Switcher */
+.sidebar-tabs {
+    padding: 0 16px 16px;
+}
+
+.tab-switcher {
+    display: flex;
+    background: #f5f5f5;
+    padding: 3px;
+    border-radius: 8px;
+}
+
+.switcher-btn {
     flex: 1;
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: white;
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    padding: 6px;
     font-size: 13px;
     font-weight: 600;
+    border: none;
+    background: transparent;
+    color: #666;
+    border-radius: 6px;
+    cursor: pointer;
     transition: all 0.2s;
 }
 
-.tab.active {
+.switcher-btn.active {
     background: white;
-    color: #001f3f;
-    border-color: white;
+    color: #000;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.tab .jar-icon {
-    font-size: 14px;
-}
-
-.thread-list {
+/* History List */
+.history-list {
     flex: 1;
-    padding: 0 16px;
     overflow-y: auto;
+    padding: 0 16px 20px;
 }
 
-.thread-section-title {
+.history-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: #eaeaea;
+    border-radius: 4px;
+}
+
+.history-group {
+    margin-bottom: 24px;
+}
+
+.group-title {
     font-size: 11px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.7);
-    margin: 24px 0 10px;
+    font-weight: 700;
+    color: #999;
+    margin-bottom: 8px;
+    padding-left: 4px;
 }
 
-.thread-item {
-    padding: 6px 0;
-    margin-bottom: 2px;
+.history-item {
+    padding: 8px 8px;
     font-size: 13px;
+    color: #444;
+    border-radius: 6px;
     cursor: pointer;
-    color: rgba(255, 255, 255, 0.9);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    transition: opacity 0.2s;
+    transition: background 0.2s;
+    line-height: 1.4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.thread-item:hover {
-    opacity: 0.8;
+.history-item:hover {
+    background: #f5f5f5;
 }
 
-.new-thread-btn {
-    width: 100%;
-    text-align: left;
-    padding: 12px 0;
-    background: transparent;
-    border: none;
-    color: rgba(255, 255, 255, 0.7);
-    cursor: pointer;
-    font-size: 13px;
-    transition: color 0.2s;
-    margin-top: 10px;
+.history-item.active {
+    background: #f0f4ff;
+    /* Very subtle blue bg if needed, or just standard hover style */
+    color: #001f3f;
+    /* Keep existing subtle aesthetic or pure black */
+    font-weight: 500;
 }
 
-.new-thread-btn:hover {
-    color: white;
+.active-dot {
+    font-size: 8px;
+    color: #3b82f6;
+    margin-left: 4px;
 }
 
+/* Footer Profile */
 .sidebar-footer {
     padding: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    border-top: 1px solid #f0f0f0;
+    background: white;
+    /* Ensure stays white */
 }
 
-.footer-profile {
+.profile-section {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 13px;
-    font-weight: 600;
+    padding: 4px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.2s;
 }
 
-.avatar-small {
+.profile-section:hover {
+    background: #f9f9f9;
+}
+
+.profile-avatar {
     width: 28px;
     height: 28px;
+    background: #8e9aaf;
+    /* Soft purple/grey */
+    color: white;
     border-radius: 50%;
-    background: white;
-    color: #001f3f;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 16px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.profile-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
 }
 
 .help-btn {
